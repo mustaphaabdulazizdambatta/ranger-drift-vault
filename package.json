@@ -1,0 +1,38 @@
+{
+  "name": "ranger-drift-vault",
+  "version": "1.0.0",
+  "description": "Ranger-Drift Delta-Neutral Basis Vault \u2014 Off-chain strategy engine, keeper bot, and tests",
+  "main": "dist/strategy/delta_neutral.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "mocha --require ts-node/register --require tsconfig-paths/register tests/**/*.test.ts --timeout 30000",
+    "deploy:dry": "DRY_RUN=true ts-node scripts/deploy.ts",
+    "deploy:mainnet": "DRY_RUN=false ts-node scripts/deploy.ts",
+    "strategy:start": "ts-node src/strategy/delta_neutral.ts",
+    "strategy:dry": "DRY_RUN=true ts-node src/strategy/delta_neutral.ts",
+    "backtest": "ts-node scripts/run_backtest.ts",
+    "lint": "eslint src/**/*.ts tests/**/*.ts"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.32.1",
+    "@drift-labs/sdk": "^2.74.0",
+    "@solana/web3.js": "^1.91.8",
+    "@solana/spl-token": "^0.4.6"
+  },
+  "devDependencies": {
+    "@types/chai": "^4.3.14",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.12.7",
+    "chai": "^4.4.1",
+    "mocha": "^10.4.0",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.4.5",
+    "eslint": "^8.57.0",
+    "@typescript-eslint/eslint-plugin": "^7.7.1",
+    "@typescript-eslint/parser": "^7.7.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

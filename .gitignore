@@ -1,0 +1,10 @@
+node_modules/
+dist/
+target/
+.anchor/
+*.keypair.json
+keypair.json
+.env
+logs/
+deployment.json
+*.js.map
